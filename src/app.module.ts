@@ -3,6 +3,8 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { Categoria } from './categoria/entities/categoria.entity';
+import { CategoriaModule } from './categoria/categoria.module';
 
 @Module({
   imports: [
@@ -16,9 +18,10 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
   username: process.env.DB_USERNAME,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_DATABASE,
-  entities: [],
+  entities: [Categoria],
   synchronize: process.env.DB_SYNCHRONIZE === 'true',
 }),
+  CategoriaModule
   ],
   controllers: [AppController],
   providers: [AppService],
